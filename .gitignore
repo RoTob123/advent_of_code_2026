@@ -2,4 +2,4 @@ actual_inputs/
 .venv/
 task7graph.png
 .idea/
-
+uv.lock
