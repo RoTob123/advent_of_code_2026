@@ -27,7 +27,7 @@ print(f"3.1. Unrotated square count: {count_squares}")
 
 # now we have to include rotated squares (oh no)
 # originally, it was computing for 5.5 minutes, however i optimized it to 2 SECONDS. simply by moving the
-# "are dots 3 and 4 hashes?" upper, maybe you can see why
+# "are dots 3 and 4 trees?" up, maybe you can see why
 count_squares = 0 # answer
 used = [] # to avoid searching same squares
 for y in range(len(data)-1):
