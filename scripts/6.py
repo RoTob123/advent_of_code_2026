@@ -196,7 +196,7 @@ ima = ax.imshow(net, cmap=cmap)
 ax.set_title("The Net, rotated wrong")
 for y in range(len(net)):
     for x in range(len(net[1])):
-        if net[y][x] in (1, 2, 3, 7): #2026): (for actual input)
+        if net[y][x] in (1, 2, 3, net[depth][depth], 7): #2026): (for actual input)
             text = ax.text(x, y, int(net[y][x]), ha="center", va="center", color="black")
 ax.set_xticks(np.arange(0, size-1+.1, 1))
 ax.set_yticks(np.arange(0, size-1+.1, 1))
@@ -249,7 +249,7 @@ for fx in (False, True):
                 bx.set_title("The Net, rotated correctly (one of answers)")
                 for y in range(len(net_rotated)):
                     for x in range(len(net_rotated[1])):
-                        if result[y][x] in (1, 2, 3, 7): #2026): (for actual input)
+                        if result[y][x] in (1, 2, 3, net[depth][depth], 7): #2026): (for actual input)
                             text = bx.text(x, y, int(result[y][x]), ha="center", va="center", color="black")
                 bx.set_xticks(np.arange(0, size - 1 + .1, 1))
                 bx.set_yticks(np.arange(0, size - 1 + .1, 1))
@@ -260,6 +260,6 @@ for fx in (False, True):
     break
 
 # finally, there you go. gg
-print(f"6.2. Found positions of \"2026\" light: {answers}")
+print(f"6.2. Found positions of \"2026\" (or \"7\") light: {answers}")
 cbara = fig.colorbar(ima)
 plt.show()
