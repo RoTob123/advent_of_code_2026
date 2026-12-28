@@ -1,5 +1,4 @@
-import sys
-sys.setrecursionlimit(30000)
+from queue import Queue
 
 with open("../inputs/input5") as f:
     # opening data and splitting by space
@@ -78,39 +77,35 @@ for button1 in range(len(data)): # that is just a nested for loop, for 5.1 we ca
                 found_nums.append(display)
 print(f"5.1. All numbers up to 3 presses: {sum(found_nums)}")
 
-# 5.2. WIP
-found_nums = []
-def compute_cycle(disp: int, iteration: int, repeat: int):
-    for button in range(len(data)):
-        displ = disp
-        d = displ
-        token = data[button].removeprefix("[").removesuffix("]")
-        if token == "bksp":
-            displ = backspace(displ)
-        elif token == "oct":
-            displ = to_oct(displ)
-        elif token.isdigit():
-            displ = add_digit(displ, token)
-        elif token.removeprefix("*").isdigit():
-            displ = multiply(displ, int(token.removeprefix("*")))
-        elif token.removeprefix("/").isdigit():
-            displ = divide(displ, int(token.removeprefix("/")))
-        elif token[0].isdigit() and token[-1].isdigit():
-            displ = replace(displ, int(token[0]), int(token[-1]))
+# 5.2.
 
-        if displ not in found_nums:
-            found_nums.append(displ)
-        if iteration < repeat:
-            compute_cycle(displ, iteration + 1, repeat)
-        # if iteration >= 13: return
-        # if displ == d:
-        #     if flagging == 1: return
-        #     compute_cycle(displ, iteration+1, flagging + 1)
-        # else:
-        #     compute_cycle(displ, iteration + 1, flagging)
+def bfs():
+    open_nodes = Queue()
+    open_nodes.put(0)
+    came_from = [0]
+    while not open_nodes.empty():
+        displ = open_nodes.get()
 
+        for button in range(len(data)):
+            token = data[button].removeprefix("[").removesuffix("]")
+            if token == "bksp":
+                displ = backspace(displ)
+            elif token == "oct":
+                displ = to_oct(displ)
+            elif token.isdigit():
+                displ = add_digit(displ, token)
+            elif token.removeprefix("*").isdigit():
+                displ = multiply(displ, int(token.removeprefix("*")))
+            elif token.removeprefix("/").isdigit():
+                displ = divide(displ, int(token.removeprefix("/")))
+            elif token[0].isdigit() and token[-1].isdigit():
+                displ = replace(displ, int(token[0]), int(token[-1]))
+            if displ not in came_from:
+                open_nodes.put_nowait(displ)
+                came_from.append(displ)
+    return came_from
 
-compute_cycle(0, 0, 9)
+found_nums = bfs()
 found_nums.sort()
 print(found_nums)
 print(f"5.2. All numbers up to any presses: {sum(found_nums)}")
